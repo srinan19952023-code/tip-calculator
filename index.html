@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tip Calculator</title>
+</head>
+<body>
+    <div class="main-container">
+        <div class="card">
+            <h1 id="heading">Tip Calculator</h1>
+            <p>Enter the bill amount and tip percentage to calculate the total.</p>
+            <label>Bill Amount :</label>
+            <input type="number" id="num" >
+            <label>Tip Percentage :</label>
+            <input type="number" id="percentage">
+            <button id="btn">CALCULATE</button>
+            <p id="display">Total:</p>
+
+        </div>
+    </div>
+    <style>
+        body{
+            background-color: rgb(238, 248, 255);
+            font-family: "Helvetica", sans-serif;
+        }
+        .main-container{
+            display: flex;
+            justify-content: center;
+            height: 100vh;
+        }
+        .card{
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+              margin-top: 90px;
+            height: fit-content;
+            padding: 30px;
+            border-radius: 30px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+            background-color: white;
+        }
+        #heading{
+            text-align: center;
+            color: rgb(4, 15, 118);
+        }
+        #btn{
+            margin-top: 10px;
+            border-radius: 10px;
+            border: 20px;
+            background-color: rgb(4, 15, 118);
+            color: white;
+            padding: 10px;
+            font-size: 18px;
+            cursor: pointer;
+            text-transform: uppercase;
+            transition: background-color 0.2s ease;
+        }
+        
+        #num , #percentage {
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-color: rgb(224, 224, 224);
+            border-radius: 4px;
+            margin: 10px 0;
+            width: 100%;
+        }
+    </style>
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+
+         let num = document.querySelector("#num");
+         let percentage = document.querySelector("#percentage");
+         let btn = document.querySelector("#btn");
+         let display = document.querySelector("#display");
+
+         btn.addEventListener("click" , function(){
+
+         
+            let bill = Number(num.value);
+            let percentagetip = Number(percentage.value);
+            
+            if(bill <=0 || percentagetip <= 0)
+            {
+                display.innerText = "please enter valid values";
+                return;
+            }
+
+            let tip = bill * ( percentagetip / 100)
+            let result = bill + tip ;
+            display.innerText = " Total :" + result.toFixed(2);
+         });
+        });
+    </script>
+</body>
+</html>
